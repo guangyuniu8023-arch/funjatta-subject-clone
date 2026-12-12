@@ -1,6 +1,6 @@
 # Reference Storyboard, Beat Sheet & Prompt Templates
 
-Detailed reference for replicating [`assets/reference_template.mp4`](../assets/reference_template.mp4) (`幺幺踏んじゃった-1080p-H264.mp4`) using any agent's built-in video generation / video editing tool.
+Detailed reference for replicating [`assets/reference_template.mp4`](../assets/reference_template.mp4) (`幺幺踏んじゃった-1080p-H264.mp4`) in a single shot via **Seedance 2.5**.
 
 ---
 
@@ -14,7 +14,6 @@ Detailed reference for replicating [`assets/reference_template.mp4`](../assets/r
 | Audio | `AAC-LC`, `44100 Hz`, stereo, `~198 kb/s` |
 | Studio & Lighting | Seamless pure-white infinite studio cyclorama (`#FFFFFF`), soft diffused overhead light with gentle floor contact shadow |
 | Lens Style | High-angle overhead wide-angle / slight fisheye lens exaggerating foreground limbs and face during sudden lunges |
-| Exact I-Frame Midpoint | **`6.483333s`** (clean keyframe split boundary for `≤ 10s` video-edit models) |
 
 ---
 
@@ -29,7 +28,7 @@ Detailed reference for replicating [`assets/reference_template.mp4`](../assets/r
 | `4.65s – 5.57s` | `"いぬふんじゃった"` #1 | Overhead full-body upright stand (`4.75s`) → dramatic high reach toward **top-right** corner of lens (`5.00s–5.25s`) so paw/hand fills upper-right foreground in extreme perspective. |
 | `5.57s – 5.68s` | Beat glitch #1 | Intentional brief **datamosh / macroblock pixel-smear** transition. |
 | `5.68s – 6.48s` | `"いぬふんじゃった"` #2 | Quick side profile (`5.75s`) snapping straight into big front-center close-up (`6.00s–6.25s`) with clones peeking around edges. |
-| `6.48s – 7.48s` | `"いぬふんづけちゃったら ぺっちゃんこ"` | Exact **I-frame midpoint cut** + brief datamosh (`6.50s`) → tall upright stand (`6.75s`) → giant limb/paw slam straight into **top-center** of lens (`7.00s–7.25s`). |
+| `6.48s – 7.48s` | `"いぬふんづけちゃったら ぺっちゃんこ"` | Hard beat cut + brief datamosh (`6.50s`) → tall upright stand (`6.75s`) → giant limb/paw slam straight into **top-center** of lens (`7.00s–7.25s`). |
 | `7.48s – 8.48s` | `"いぬふんじゃった"` #3 | Side-sitting overhead cut (`7.50s`) → rapid lunge into comical fisheye nose-to-lens close-up (`7.75s–8.25s`). |
 | `8.48s – 9.32s` | `"いぬふんじゃった"` #4 | Playful seated angle raising one paw/hand cheekily near face/chin (`8.50s–9.00s`) while border clones peek from corners. |
 | `9.32s – 10.32s` | `"いぬふんじゃ"` | Brief ghost/datamosh morph (`9.25s`) → center-top sit (`9.50s`) → long forward reach straight toward **bottom-center** of lens (`9.75s–10.00s`). |
@@ -38,17 +37,15 @@ Detailed reference for replicating [`assets/reference_template.mp4`](../assets/r
 
 ---
 
-## 3. Media Reference Placeholder Mapping
+## 3. Seedance 2.5 Media Citation Placeholder Mapping
 
-Replace `{VIDEO}`, `{SUBJECT}`, and `{EXTRA_REFS}` in the templates below with the exact syntax expected by your built-in video model:
+Replace `{VIDEO}`, `{SUBJECT}`, and `{EXTRA_REFS}` in the templates below with the exact citation syntax accepted by your **Seedance 2.5** tool:
 
-| Model / Tool Family | `{VIDEO}` | `{SUBJECT}` | `{EXTRA_REFS}` (if 2+ angles) | Preferred Language |
+| Seedance 2.5 Syntax Style | `{VIDEO}` | `{SUBJECT}` | `{EXTRA_REFS}` (if 2+ angles) | Language |
 | :--- | :--- | :--- | :--- | :--- |
-| Seedance 2.0 / 即梦 (`@` syntax) | `@Video1` or `@视频1` | `@Image1` or `@图片1` | `（结合多角度参考@图片2、@图片3保持360度外观一致）` | ZH |
-| Volcengine Seedance 2.0 (Chinese tags) | `视频1` | `图片1` | `（结合多角度参考图片2、图片3保持360度外观一致）` | ZH |
-| Kling O3 / O1 Video Edit (`@Element`) | `the reference video` | `@Element1` | ` (maintaining 360-degree identity across all reference angles)` | EN |
-| Kling Omni (`<<<...>>>` syntax) | `<<<video_1>>>` | `<<<image_1>>>` | `（结合多角度参考<<<image_2>>>保持360度外观一致）` | ZH |
-| Generic / Natural-Language Video Tool | `the reference video` / `参考视频` | `the uploaded subject image` / `上传的主体图片` | omit or mention additional angle photos | Match model |
+| Chinese `@` tags *(recommended)* | `@视频1` | `@图片1` | `（结合多角度参考@图片2、@图片3保持360度外观一致）` | ZH |
+| Chinese plain tags | `视频1` | `图片1` | `（结合多角度参考图片2、图片3保持360度外观一致）` | ZH |
+| English `@` tags | `@Video1` | `@Image1` | ` (with multi-angle references @Image2, @Image3 for 360-degree consistency)` | EN |
 
 Fill `{SUBJECT_DESC}` with `（<description>）` (ZH) or ` (<description>)` (EN), and `{EXTRA_NOTES}` with any user-specific instruction (or leave blank).
 
@@ -95,16 +92,3 @@ Fill `{SUBJECT_DESC}` with `（<description>）` (ZH) or ` (<description>)` (EN)
 
 ### `auto`
 > Faithfully replicate the seamless pure-white studio cyclorama background, soft overhead studio lighting, wide-angle fisheye lens zoom-ins, hyper-rhythmic beat-synced cuts, miniature clones popping in from all four frame edges, brief datamosh pixel-smear glitch transitions, and exact beat timing of {VIDEO}. Completely replace EVERY instance of the tabby cat in {VIDEO}—both the main center subject and ALL miniature clones peeking from the top, bottom, left, and right edges—with the subject in {SUBJECT}{EXTRA_REFS}{SUBJECT_DESC}. Extract only the subject from {SUBJECT}, discarding its original background completely. Strictly preserve {SUBJECT}'s exact identity, colors, texture, and proportions while naturally adapting all bounces, lens-reaching interactions, playful turns, and final close-up snap to {SUBJECT}'s real anatomy. Zero residual tabby cat fur, ears, paws, or tail anywhere. Keep the pure-white studio aesthetic clean and locked to the original audio rhythm. {EXTRA_NOTES}
-
----
-
-## 6. Segment Focus Notes (Mode B — 2-Part Split at `6.483s`)
-
-When splitting `assets/reference_template.mp4` at the exact I-frame cut `6.483333s` for models capped at `≤ 10s`, append the matching note to `{EXTRA_NOTES}`:
-
-- **Part 1 (`0.000s – 6.483s`)**
-  - ZH: `重点精准复刻前半段节奏：原地踩点蓄力晃动与起跳（0-2.65s）、突然缩小与四周分身涌出（2.65-3.65s）、鱼眼贴脸爆出特写（3.65-4.65s）、向画面右上角镜头大幅伸爪/伸手拍击及故障转场后的侧身回眸大特写（4.65-6.48s）。`
-  - EN: `Focus on the opening anticipation bounce (0-2.65s), sudden shrink and miniature edge-clone spawn (2.65-3.65s), giant fisheye face pop-in (3.65-4.65s), and explosive upward reach toward the top-right lens followed by glitch transition and side-turn close-up (4.65-6.48s).`
-- **Part 2 (`6.483s – 12.240s`)**
-  - ZH: `重点精准复刻后半段节奏：直立并向画面顶部正中镜头猛拍特写（0-1.0s）、鱼眼大头贴脸冲镜（1.0-2.0s）、俏皮单手/爪托腮互动（2.0-2.8s）、向底部正中镜头伸长肢体特写（2.8-3.8s）、背影转身舞动（3.8-4.8s）以及终场缩小后弹跳大特写定格（4.8-5.76s）。`
-  - EN: `Focus on the tall upright stand and giant top-center lens-slap reach (0-1.0s), fisheye nose-to-lens zoom (1.0-2.0s), cheeky paw/hand-near-chin pose (2.0-2.8s), forward reach into bottom-center lens (2.8-3.8s), rear-view spin into double-limb dance (3.8-4.8s), and final shrink-to-big joyful close-up finale (4.8-5.76s).`

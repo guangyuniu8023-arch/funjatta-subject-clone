@@ -3,24 +3,21 @@ name: funjatta-subject-clone
 description: >-
   Replicates the viral 12.24s 9:16 "幺幺踏んじゃった / いぬふんじゃった / 猫踏んじゃった"
   pure-white studio multi-clone fisheye rhythm video for any user-uploaded subject
-  (pet, person, anime character, plush toy, or object). Bundles the exact 1080x1920
-  60fps reference video template (with original synced audio embedded), subject-aware
-  anti-leakage prompt formulas, direct video-generation workflow, and QA checklist so
-  the agent can pass the reference video, user's subject photo(s), and tailored prompt
-  directly into its built-in video generation model. Use this skill whenever the user
-  uploads a subject image and wants to recreate or clone the "幺幺踏んじゃった" /
-  "いぬふんじゃった" / "猫踏んじゃった" meme video.
+  (pet, person, anime character, plush toy, or object) in a single shot using
+  Seedance 2.5. Bundles the exact 1080x1920 60fps reference video template (with
+  original synced audio embedded), subject-aware anti-leakage prompt formulas,
+  direct single-shot Seedance 2.5 generation instructions, and visual QA checklist.
+  Use this skill whenever the user uploads a subject image and wants to recreate or
+  clone the "幺幺踏んじゃった" / "いぬふんじゃった" / "猫踏んじゃった" meme video.
 ---
 
-# Funjatta Subject Clone (`幺幺踏んじゃった` 主体复刻指南)
+# Funjatta Subject Clone (`幺幺踏んじゃった` · Seedance 2.5 一步复刻)
 
-Directly pass **three inputs** into your built-in video generation / video editing tool to replicate the **12.24s · 9:16 (1080×1920) · 60fps** `"幺幺踏んじゃった / いぬふんじゃった"` pure-white studio multi-clone fisheye rhythm video for **any uploaded subject**:
+Directly invoke your built-in **Seedance 2.5** video generation model in a **single full-length shot** (no segment splitting, no external scripts, no separate audio file) by passing three inputs:
 
-1. **Reference Video:** [`assets/reference_template.mp4`](./assets/reference_template.mp4) *(already contains the original synced soundtrack — no separate audio file needed)*
+1. **Reference Video:** [`assets/reference_template.mp4`](./assets/reference_template.mp4) (`12.24s · 1080×1920 · 60fps · 9:16`, original synced audio embedded)
 2. **Subject Photo(s):** The user's uploaded photo(s) *(1–4 angles supported)*
-3. **Tailored Prompt:** Subject-aware anti-leakage prompt built from [`references/storyboard-and-prompts.md`](./references/storyboard-and-prompts.md)
-
-No external API script or separate audio track is needed — call your own built-in video model directly.
+3. **Tailored Prompt:** Subject-aware anti-leakage prompt from [`references/storyboard-and-prompts.md`](./references/storyboard-and-prompts.md)
 
 ## Bundled Assets
 
@@ -42,39 +39,30 @@ Inspect every photo the user provided (front view, plus optional side/rear views
    - **`plush`** — plush toys, blind-box vinyl figurines, mascots (preserve fabric/vinyl texture and bouncy squash-and-stretch physics).
    - **`object`** — products, food, or everyday objects (comedic squash-and-stretch bounce and zoom choreography).
    - **`auto`** — general fallback.
-2. **Write a concise Visual Identity Anchor (`SubjectDesc`)** in 8–25 words naming unmistakable visual traits (species/breed or hairstyle, colors/markings, outfit, accessories) so the model locks identity tightly and ignores the source photo's background.
-3. **Optional Pre-Isolation (cluttered photos only):** If the uploaded photo has multiple people/pets or a very busy background that risks bleeding into the pure-white studio, and you have an image-editing tool available, isolate the single target subject cleanly onto a neutral/white background first, then pass that clean reference (or both) to the video model.
+2. **Write a concise Visual Identity Anchor (`SubjectDesc`)** in 8–25 words naming unmistakable visual traits (species/breed or hairstyle, colors/markings, outfit, accessories) so Seedance 2.5 locks identity tightly and ignores the source photo's background.
+3. **Optional Pre-Isolation (cluttered photos only):** If the uploaded photo has multiple people/pets or a busy background that risks bleeding into the pure-white studio, and you have an image-editing tool available, isolate the single target subject cleanly onto a neutral/white background first, then pass that clean reference (or both) to Seedance 2.5.
 
 ---
 
-### 2. Call Your Built-in Video Generation Model Directly
+### 2. Call Seedance 2.5 Once (Single-Shot Full 12s Generation)
 
-Pass [`assets/reference_template.mp4`](./assets/reference_template.mp4) + the user's subject photo(s) + your tailored prompt directly to your video generation tool:
+Invoke **Seedance 2.5** in **one single generation call** — do **not** split the video into segments:
 
-#### Primary Path — Single-Shot Full-Length Generation *(supports `≥ 12s` video reference + image reference, e.g., Seedance 2.0 Omni-Reference, Kling O3/v3 Omni Edit)*
-- **Reference / Base Video:** [`assets/reference_template.mp4`](./assets/reference_template.mp4)
-- **Subject Reference Image(s):** User's uploaded photo(s) *(frontal photo first; additional angles if supplied)*
-- **Prompt:** Tailored subject-aware prompt (Step 3)
+- **Model:** **Seedance 2.5** (built-in omni-reference / reference-to-video tool)
+- **Reference Video Input:** [`assets/reference_template.mp4`](./assets/reference_template.mp4) *(anchors camera, lighting, pure-white studio, clone pop-ins, fisheye lens lunges, datamosh transitions, and original audio rhythm)*
+- **Subject Image Input(s):** User's uploaded photo(s) *(frontal photo first; additional side/back angles if provided)*
+- **Prompt:** Tailored subject-aware prompt from Step 3
 - **Parameters:**
   - **Aspect ratio:** `9:16` (vertical)
-  - **Duration:** `12s` (or `auto` / match source video `12.24s` if supported)
-  - **Resolution:** `1080p` (or highest available, minimum `720p`)
-  - **Audio:** Keep / synchronize audio directly from the reference video (`keep_audio` / `keep_original_sound` / `generate_audio = true`)
-
-#### Short-Window Adaptation *(only if your model caps reference video input at `≤ 10s`, e.g., Kling O1)*
-- Split [`assets/reference_template.mp4`](./assets/reference_template.mp4) at its exact **I-frame midpoint cut (`6.483s`)** (keeping video + audio in both halves):
-  - **Part 1:** `0.000s – 6.483s` (`6.48s`)
-  - **Part 2:** `6.483s – 12.240s` (`5.76s`)
-- Pass each segment + the same subject photo(s) + the matching Part 1 / Part 2 prompt note from [`references/storyboard-and-prompts.md`](./references/storyboard-and-prompts.md) with original audio preserved, then concatenate Part 1 + Part 2 into the final video.
-
-#### Fallback Note *(if no `reference_video` input is supported)*
-- Inform the user that a reference-video-capable model is needed for faithful 1:1 clone/beat replication; if proceeding with image-to-video only, follow the beat-by-beat storyboard in [`references/storyboard-and-prompts.md`](./references/storyboard-and-prompts.md).
+  - **Duration:** `12s` *(or `auto` / match reference video duration `12.24s` if supported)*
+  - **Resolution:** `1080p` *(or highest available tier)*
+  - **Audio:** Enable synchronized / original audio from the reference video (`generate_audio = true` / keep original audio)
 
 ---
 
 ### 3. Craft the Anti-Leakage Prompt (5 Mandatory Rules)
 
-Pick the matching Chinese or English template from [`references/storyboard-and-prompts.md`](./references/storyboard-and-prompts.md) (Chinese for Seedance / 即梦 / 可灵中文模型; English for English-first models) and replace placeholders (`{VIDEO}`, `{SUBJECT}`, `{EXTRA_REFS}`, `{SUBJECT_DESC}`, `{EXTRA_NOTES}`) using your video tool's exact syntax (e.g., `@Video1`/`@Image1`, `视频1`/`图片1`, `<<<video_1>>>`/`<<<image_1>>>`, or `the reference video`/`@Element1`).
+Select the matching Chinese template (recommended for Seedance 2.5; English equivalents are also provided) from [`references/storyboard-and-prompts.md`](./references/storyboard-and-prompts.md) and replace placeholders (`{VIDEO}`, `{SUBJECT}`, `{EXTRA_REFS}`, `{SUBJECT_DESC}`, `{EXTRA_NOTES}`) with your Seedance 2.5 tool's citation syntax (e.g., `@视频1`/`@图片1`, `视频1`/`图片1`, or `@Video1`/`@Image1`).
 
 Every prompt must enforce all **5 non-negotiable rules**:
 1. **Replace Both Center Hero + ALL Border Clones:** Explicitly command replacing *every* tabby cat instance — both the main center subject AND every miniature clone peeking from the top, bottom, left, and right edges.
@@ -87,7 +75,7 @@ Every prompt must enforce all **5 non-negotiable rules**:
 
 ### 4. Visual QA Spot-Check
 
-Before delivering the final video, inspect frames around **`0.5s`, `3.8s`, `5.2s`, `7.1s`, `10.4s`, and `11.9s`** against this checklist:
+Before delivering the generated video, inspect frames around **`0.5s`, `3.8s`, `5.2s`, `7.1s`, `10.4s`, and `11.9s`** against this checklist:
 
 - [ ] Both the **center hero** and **all edge/corner clones** match the uploaded subject (zero leftover tabby cat).
 - [ ] Pure-white studio background stays clean (zero source-photo background bleed).
@@ -95,4 +83,4 @@ Before delivering the final video, inspect frames around **`0.5s`, `3.8s`, `5.2s
 - [ ] Identity holds coherently through the `10.32s` rear turnaround and `11.75s` finale close-up.
 - [ ] Original audio and beat sync remain intact.
 
-If a noticeable defect appears (e.g., border clones still resemble the original tabby cat or source background bled in), tighten the failed constraint (or pre-isolate the subject onto white first) and regenerate once before delivering the final video.
+If a noticeable defect appears (e.g., border clones still resemble the original tabby cat or source background bled in), tighten the failed constraint (or pre-isolate the subject onto white first) and regenerate once in a single shot before delivering the final video.
