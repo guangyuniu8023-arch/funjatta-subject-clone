@@ -4,25 +4,40 @@ description: >-
   Replicates the viral 12.24s 9:16 "幺幺踏んじゃった / いぬふんじゃった / 猫踏んじゃった"
   pure-white studio multi-clone fisheye rhythm video for any user-uploaded subject
   (pet, person, anime character, plush toy, or object) in a single shot using
-  Seedance 2.5. Bundles the exact 1080x1920 60fps reference video template (with
-  original synced audio embedded), subject-aware anti-leakage prompt formulas,
-  direct single-shot Seedance 2.5 generation instructions, and visual QA checklist.
-  Use this skill whenever the user uploads a subject image and wants to recreate or
-  clone the "幺幺踏んじゃった" / "いぬふんじゃった" / "猫踏んじゃった" meme video.
+  Seedance 2.5 Video-Edit / Omni-Reference mode. Bundles the exact 12.24s 1080x1920
+  60fps reference video template (with original synced BGM embedded), strict
+  pre-flight guards (requiring reference video attachment, 12s duration, and original
+  BGM lock), concise Edit-Mode subject-replacement prompts, and mandatory duration/
+  visual/BGM QA checks. Use this skill whenever the user uploads a subject image and
+  wants to recreate or clone the "幺幺踏んじゃった" / "いぬふんじゃった" / "猫踏んじゃった" video.
 ---
 
-# Funjatta Subject Clone (`幺幺踏んじゃった` · Seedance 2.5 一步复刻)
+# Funjatta Subject Clone (`幺幺踏んじゃった` · Seedance 2.5 逐帧视频编辑复刻)
 
-Directly invoke your built-in **Seedance 2.5** video generation model in a **single full-length shot** (no segment splitting, no external scripts, no separate audio file) by passing three inputs:
-
-1. **Reference Video:** [`assets/reference_template.mp4`](./assets/reference_template.mp4) (`12.24s · 1080×1920 · 60fps · 9:16`, original synced audio embedded)
-2. **Subject Photo(s):** The user's uploaded photo(s) *(1–4 angles supported)*
-3. **Tailored Prompt:** Subject-aware anti-leakage prompt from [`references/storyboard-and-prompts.md`](./references/storyboard-and-prompts.md)
+Replicate the bundled **12.24s · 9:16 (1080×1920) · 60fps** `"幺幺踏んじゃった / いぬふんじゃった"` video for **any uploaded subject** in **one single Seedance 2.5 Video-Edit / Omni-Reference call**.
 
 ## Bundled Assets
 
-- **Reference video template (`12.24s`, `1080×1920`, `60fps`, `9:16`, with original audio):** [`assets/reference_template.mp4`](./assets/reference_template.mp4)
-- **Beat-by-beat storyboard & complete ZH/EN prompt templates:** [`references/storyboard-and-prompts.md`](./references/storyboard-and-prompts.md)
+- **Reference video template (`12.24s`, `1080×1920`, `60fps`, `9:16`, original BGM embedded):** [`assets/reference_template.mp4`](./assets/reference_template.mp4)
+- **Surgical Edit-Mode prompt templates & QA beat sheet:** [`references/storyboard-and-prompts.md`](./references/storyboard-and-prompts.md)
+
+---
+
+## Hard Pre-Flight Requirements (NEVER Violate)
+
+Before calling **Seedance 2.5**, verify ALL 4 mandatory constraints. Violating any of them causes Seedance to generate an unrelated 5–7s video with invented BGM and generic clone layouts:
+
+1. **MUST Attach `assets/reference_template.mp4` as the Video Reference / Video-Edit Input:**
+   - Resolve the exact path to [`assets/reference_template.mp4`](./assets/reference_template.mp4) (`~12.16 MB`, `12.24s`) and pass it explicitly into Seedance 2.5's **reference video / base video** parameter (tagged as `@视频1` / `视频1` / `@Video1`).
+   - **NEVER** call Image-to-Video with only the user's subject photo + text prompt. If your available Seedance tool does **not** have a video input parameter, **STOP immediately and inform the user** — do not silently generate a fake I2V video.
+2. **MUST Explicitly Set `duration = 12` (or `auto` / Match Source `12.24s`) and `aspect_ratio = 9:16`:**
+   - **NEVER** leave duration at the model's default (`5s` / `7s`). Do **not** split into segments — generate the full `12s` clip in one shot.
+3. **MUST Use Short, Surgical Video-Edit Prompt Syntax (DO NOT Re-Describe Scenes!):**
+   - Use **Edit / Replace** phrasing (`编辑@视频1，仅将@视频1中的所有狸花猫逐帧替换为@图片1中的...，100%完整保留@视频1的...`).
+   - **NEVER** paste long beat-by-beat scene descriptions into the prompt. Re-describing poses or shots pushes Seedance out of strict Video-Edit mode into loose re-generation, breaking clone positions, datamosh transitions, and rhythm.
+   - Avoid negative trigger phrases (such as listing `"不要猫耳、猫爪、猫尾"`) — describe the target subject's real anatomy positively instead.
+4. **MUST Lock the Original BGM & Audio Track from `@视频1`:**
+   - Enable original audio / audio sync in your Seedance 2.5 tool (`keep_original_audio` / `keep_audio` / `generate_audio = true` bound to `@视频1`), AND explicitly state in the prompt: **`100%完整保留@视频1的原始背景音乐和原声，保持原BGM完全不变`** (never ask Seedance to "create beat-synced music").
 
 ---
 
@@ -30,57 +45,51 @@ Directly invoke your built-in **Seedance 2.5** video generation model in a **sin
 
 ### 1. Inspect & Classify the User's Subject Photo(s)
 
-Inspect every photo the user provided (front view, plus optional side/rear views for stronger 360° identity during the `5.75s` side profile and `10.32s` rear turnaround):
+Inspect every photo the user provided (1–4 angles supported; front + optional side/back views help lock identity during the `5.75s` side profile and `10.32s` rear turnaround):
 
-1. **Classify the subject type** to prevent anatomy leakage from the original tabby cat:
-   - **`pet`** — cats, dogs, rabbits, hamsters, capybaras, etc. (1:1 paw/ear/tail mapping).
-   - **`human`** — real people or cosplay (strictly forbid cat ears/paws/fur/tail; map paw lunges to playful hands/arms and hind-leg hops to bouncing on both feet).
-   - **`anime`** — 2D/3D anime or cartoon characters (lock original art style, linework, and proportions).
-   - **`plush`** — plush toys, blind-box vinyl figurines, mascots (preserve fabric/vinyl texture and bouncy squash-and-stretch physics).
-   - **`object`** — products, food, or everyday objects (comedic squash-and-stretch bounce and zoom choreography).
+1. **Classify the subject type:**
+   - **`pet`** — cats, dogs, rabbits, hamsters, capybaras, etc.
+   - **`human`** — real people or cosplay.
+   - **`anime`** — 2D/3D anime or cartoon characters.
+   - **`plush`** — plush toys, blind-box figurines, mascots.
+   - **`object`** — products, food, or everyday objects.
    - **`auto`** — general fallback.
-2. **Write a concise Visual Identity Anchor (`SubjectDesc`)** in 8–25 words naming unmistakable visual traits (species/breed or hairstyle, colors/markings, outfit, accessories) so Seedance 2.5 locks identity tightly and ignores the source photo's background.
-3. **Optional Pre-Isolation (cluttered photos only):** If the uploaded photo has multiple people/pets or a busy background that risks bleeding into the pure-white studio, and you have an image-editing tool available, isolate the single target subject cleanly onto a neutral/white background first, then pass that clean reference (or both) to Seedance 2.5.
+2. **Write a crisp Visual Identity Anchor (`SubjectDesc`)** in 8–20 words naming unmistakable traits (breed/color markings, hairstyle/outfit, accessories) so Seedance locks the exact subject and discards the photo's original background.
+3. **Optional Pre-Isolation (cluttered photos only):** If the uploaded photo contains multiple people/pets or a heavy colorful background, isolate the single target subject cleanly onto white first (if an image-editing tool is available), then pass it to Seedance 2.5.
 
 ---
 
-### 2. Call Seedance 2.5 Once (Single-Shot Full 12s Generation)
+### 2. Build the Concise Edit-Mode Prompt
 
-Invoke **Seedance 2.5** in **one single generation call** — do **not** split the video into segments:
+Select the matching **Chinese Edit-Mode template** (recommended for Seedance 2.5; English equivalents are also provided) from [`references/storyboard-and-prompts.md`](./references/storyboard-and-prompts.md), replace `{VIDEO}` and `{SUBJECT}` with your Seedance 2.5 tool's exact citation syntax (`@视频1` / `@图片1`, `视频1` / `图片1`, or `@Video1` / `@Image1`), and fill `{SUBJECT_DESC}`.
 
-- **Model:** **Seedance 2.5** (built-in omni-reference / reference-to-video tool)
-- **Reference Video Input:** [`assets/reference_template.mp4`](./assets/reference_template.mp4) *(anchors camera, lighting, pure-white studio, clone pop-ins, fisheye lens lunges, datamosh transitions, and original audio rhythm)*
-- **Subject Image Input(s):** User's uploaded photo(s) *(frontal photo first; additional side/back angles if provided)*
-- **Prompt:** Tailored subject-aware prompt from Step 3
-- **Parameters:**
-  - **Aspect ratio:** `9:16` (vertical)
-  - **Duration:** `12s` *(or `auto` / match reference video duration `12.24s` if supported)*
-  - **Resolution:** `1080p` *(or highest available tier)*
-  - **Audio:** Enable synchronized / original audio from the reference video (`generate_audio = true` / keep original audio)
+Every prompt stays concise (~70–120 Chinese characters) and locks:
+- **What changes:** ONLY replace EVERY tabby cat in `@视频1` (both center hero AND all miniature edge/corner clones) with `@图片1`'s subject, discarding `@图片1`'s original background.
+- **What stays 100% unchanged frame-for-frame:** `@视频1`'s pure-white studio backdrop, lighting, wide-angle fisheye lens zooms, every movement timing, all edge-clone positions & pop-in timings, datamosh pixel-glitch transitions, and **exact original BGM & audio**.
 
 ---
 
-### 3. Craft the Anti-Leakage Prompt (5 Mandatory Rules)
+### 3. Call Seedance 2.5 Once (Single-Shot Full 12s Edit)
 
-Select the matching Chinese template (recommended for Seedance 2.5; English equivalents are also provided) from [`references/storyboard-and-prompts.md`](./references/storyboard-and-prompts.md) and replace placeholders (`{VIDEO}`, `{SUBJECT}`, `{EXTRA_REFS}`, `{SUBJECT_DESC}`, `{EXTRA_NOTES}`) with your Seedance 2.5 tool's citation syntax (e.g., `@视频1`/`@图片1`, `视频1`/`图片1`, or `@Video1`/`@Image1`).
-
-Every prompt must enforce all **5 non-negotiable rules**:
-1. **Replace Both Center Hero + ALL Border Clones:** Explicitly command replacing *every* tabby cat instance — both the main center subject AND every miniature clone peeking from the top, bottom, left, and right edges.
-2. **Zero Original-Cat Leakage & Natural Anatomy Mapping:** Strictly forbid residual tabby stripes, paws, or tails. For `human` / `anime` / `plush` / `object`, explicitly forbid cat ears, cat paws, animal fur, or a tail — map paw lunges to hands/arms/plush limbs or comedic squash-and-stretch motion.
-3. **Pure-White Cyclorama Lock:** Discard the uploaded photo's original background completely and preserve `#FFFFFF` seamless studio backdrop, soft overhead lighting, and subtle floor contact shadows.
-4. **Exact Camera, Fisheye & Glitch Lock:** Preserve the overhead fisheye lens perspective, `2.65s` shrink-and-clone reveal, extreme lens-slap close-ups (`5.0s` top-right, `7.0s` top-center, `9.8s` bottom-center), brief datamosh pixel-smear transitions (`5.57s`, `6.48s`, `9.32s`, `10.32s`), `10.32s` rear turnaround, and `11.75s` finale close-up.
-5. **Original Rhythm & Audio Lock:** Preserve the exact `"いぬふんじゃった"` audio and beat timing from the reference video.
+Invoke **Seedance 2.5** in **one single call** with:
+- **Reference / Edit Video:** [`assets/reference_template.mp4`](./assets/reference_template.mp4) *(absolute path)*
+- **Reference Image(s):** User's subject photo(s) *(frontal photo first)*
+- **Prompt:** Concise Edit-Mode prompt from Step 2
+- **Aspect Ratio:** `9:16`
+- **Duration:** `12` *(or match source `12.24s`)*
+- **Resolution:** `1080p` *(or highest available)*
+- **Audio:** Preserve original audio from `@视频1`
 
 ---
 
-### 4. Visual QA Spot-Check
+### 4. Mandatory 3-Gate Verification Before Delivery
 
-Before delivering the generated video, inspect frames around **`0.5s`, `3.8s`, `5.2s`, `7.1s`, `10.4s`, and `11.9s`** against this checklist:
+NEVER deliver a broken generation blindly. Check all 3 gates on the output MP4:
 
-- [ ] Both the **center hero** and **all edge/corner clones** match the uploaded subject (zero leftover tabby cat).
-- [ ] Pure-white studio background stays clean (zero source-photo background bleed).
-- [ ] Anatomy matches the subject type (zero stray cat ears/paws/tail on humans, anime characters, toys, or objects).
-- [ ] Identity holds coherently through the `10.32s` rear turnaround and `11.75s` finale close-up.
-- [ ] Original audio and beat sync remain intact.
-
-If a noticeable defect appears (e.g., border clones still resemble the original tabby cat or source background bled in), tighten the failed constraint (or pre-isolate the subject onto white first) and regenerate once in a single shot before delivering the final video.
+1. **Duration Gate:** Must be **`11.5s – 12.6s`** (matching `12.24s`). If output is `5s` or `7s`, the `duration` or `reference_template.mp4` binding failed — fix the tool parameters and re-run.
+2. **Visual Fidelity Gate:** Spot-check frames against [`references/storyboard-and-prompts.md`](./references/storyboard-and-prompts.md) (`0.5s` upright bounce, `3.0s` asymmetric edge-peeking clones, `5.2s` top-right lens reach, `5.6s`/`6.5s` datamosh glitch, `7.1s` top-center lens slam, `10.4s` rear turnaround, `11.9s` finale close-up):
+   - [ ] Choreography, clone entry positions, and datamosh glitches match `reference_template.mp4` (NOT a generic symmetrical ring or invented sequence).
+   - [ ] Center hero AND all edge clones match the uploaded subject with zero leftover tabby cat and zero source-background bleed.
+3. **BGM Gate:** Confirm the audio is the original Japanese `"いぬふんじゃった"` BGM from `assets/reference_template.mp4` (NOT invented beatbox or unrelated music).
+   - If visual choreography & `~12s` duration match `reference_template.mp4` accurately, **but** Seedance altered or re-synthesized the BGM, preserve the generated video frames and copy the original audio track directly from [`assets/reference_template.mp4`](./assets/reference_template.mp4) (no separate audio asset needed).
+   - If visual choreography itself drifted from `reference_template.mp4`, confirm `assets/reference_template.mp4` was truly passed into the Seedance video-edit input (not I2V) and regenerate once with the concise Edit-Mode prompt.

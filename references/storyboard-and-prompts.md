@@ -1,94 +1,87 @@
-# Reference Storyboard, Beat Sheet & Prompt Templates
+# Seedance 2.5 Video-Edit Prompt Templates & QA Reference
 
-Detailed reference for replicating [`assets/reference_template.mp4`](../assets/reference_template.mp4) (`幺幺踏んじゃった-1080p-H264.mp4`) in a single shot via **Seedance 2.5**.
-
----
-
-## 1. Technical Spec of `assets/reference_template.mp4`
-
-| Property | Value |
-| :--- | :--- |
-| Duration | `12.24s` (original synced audio embedded) |
-| Resolution & Aspect | `1080 × 1920` (`9:16` vertical) |
-| Frame Rate & Codec | `60 fps` progressive H.264 (`yuv420p`, `bt709`) |
-| Audio | `AAC-LC`, `44100 Hz`, stereo, `~198 kb/s` |
-| Studio & Lighting | Seamless pure-white infinite studio cyclorama (`#FFFFFF`), soft diffused overhead light with gentle floor contact shadow |
-| Lens Style | High-angle overhead wide-angle / slight fisheye lens exaggerating foreground limbs and face during sudden lunges |
+Reference guide for replicating [`assets/reference_template.mp4`](../assets/reference_template.mp4) (`幺幺踏んじゃった-1080p-H264.mp4`) in a single shot via **Seedance 2.5 Video-Edit / Omni-Reference mode**.
 
 ---
 
-## 2. Frame-Accurate Beat Timeline (`0.00s – 12.24s`)
-
-| Time Range | Audio / Lyric Beat | Visual Choreography & Editing |
-| :--- | :--- | :--- |
-| `0.00s – 1.50s` | Percussion intro `1-2-3-4` | Single subject centered on pure-white floor, high-angle view, upright stance doing rhythmic micro-bounces looking straight up into the lens. |
-| `1.50s – 2.65s` | Rising chops `ho-ho-ho-ho!` | Subject lowers slightly, then hops upward taller toward the camera in sync with the accelerating beat. |
-| `2.65s – 3.65s` | Zip / scratch build-up | Hard cut: center subject shrinks tiny in the white void (`2.75s`). Miniature clones burst/peek inward from top, left, right, bottom-left, and bottom-right frame borders (`3.00s–3.65s`). |
-| `3.65s – 4.65s` | Screech + `"OOOOOH!"` drop | Center subject explodes HUGE into a front-center wide-angle fisheye close-up with wide curious eyes, framed by border clones. |
-| `4.65s – 5.57s` | `"いぬふんじゃった"` #1 | Overhead full-body upright stand (`4.75s`) → dramatic high reach toward **top-right** corner of lens (`5.00s–5.25s`) so paw/hand fills upper-right foreground in extreme perspective. |
-| `5.57s – 5.68s` | Beat glitch #1 | Intentional brief **datamosh / macroblock pixel-smear** transition. |
-| `5.68s – 6.48s` | `"いぬふんじゃった"` #2 | Quick side profile (`5.75s`) snapping straight into big front-center close-up (`6.00s–6.25s`) with clones peeking around edges. |
-| `6.48s – 7.48s` | `"いぬふんづけちゃったら ぺっちゃんこ"` | Hard beat cut + brief datamosh (`6.50s`) → tall upright stand (`6.75s`) → giant limb/paw slam straight into **top-center** of lens (`7.00s–7.25s`). |
-| `7.48s – 8.48s` | `"いぬふんじゃった"` #3 | Side-sitting overhead cut (`7.50s`) → rapid lunge into comical fisheye nose-to-lens close-up (`7.75s–8.25s`). |
-| `8.48s – 9.32s` | `"いぬふんじゃった"` #4 | Playful seated angle raising one paw/hand cheekily near face/chin (`8.50s–9.00s`) while border clones peek from corners. |
-| `9.32s – 10.32s` | `"いぬふんじゃ"` | Brief ghost/datamosh morph (`9.25s`) → center-top sit (`9.50s`) → long forward reach straight toward **bottom-center** of lens (`9.75s–10.00s`). |
-| `10.32s – 11.23s` | `"ふんじゃ"` | Brief smear (`10.25s`) → **rear/back-view** turnaround (`10.25s–10.50s`) → spins upright into joyful double-limb bouncing dance (`10.75s–11.00s`). |
-| `11.23s – 12.24s` | `"ふんじゃった!"` finale | Sudden tiny drop-back (`11.25s`) → upward spring (`11.50s`) → final bright front close-up pop-in (`11.75s–12.24s`). |
-
----
-
-## 3. Seedance 2.5 Media Citation Placeholder Mapping
+## 1. Seedance 2.5 Media Citation Placeholder Mapping
 
 Replace `{VIDEO}`, `{SUBJECT}`, and `{EXTRA_REFS}` in the templates below with the exact citation syntax accepted by your **Seedance 2.5** tool:
 
-| Seedance 2.5 Syntax Style | `{VIDEO}` | `{SUBJECT}` | `{EXTRA_REFS}` (if 2+ angles) | Language |
+| Seedance 2.5 Syntax Style | `{VIDEO}` | `{SUBJECT}` | `{EXTRA_REFS}` (only if 2+ angles uploaded) | Language |
 | :--- | :--- | :--- | :--- | :--- |
-| Chinese `@` tags *(recommended)* | `@视频1` | `@图片1` | `（结合多角度参考@图片2、@图片3保持360度外观一致）` | ZH |
-| Chinese plain tags | `视频1` | `图片1` | `（结合多角度参考图片2、图片3保持360度外观一致）` | ZH |
-| English `@` tags | `@Video1` | `@Image1` | ` (with multi-angle references @Image2, @Image3 for 360-degree consistency)` | EN |
+| Chinese `@` tags *(recommended)* | `@视频1` | `@图片1` | `（结合@图片2、@图片3多角度参考）` | ZH |
+| Chinese plain tags | `视频1` | `图片1` | `（结合图片2、图片3多角度参考）` | ZH |
+| English `@` tags | `@Video1` | `@Image1` | ` (with multi-angle references @Image2, @Image3)` | EN |
 
-Fill `{SUBJECT_DESC}` with `（<description>）` (ZH) or ` (<description>)` (EN), and `{EXTRA_NOTES}` with any user-specific instruction (or leave blank).
+Fill `{SUBJECT_DESC}` with `（<concise traits>）` (ZH) or ` (<concise traits>)` (EN), and `{EXTRA_NOTES}` only if the user gave an extra custom instruction (otherwise leave empty).
 
 ---
 
-## 4. Subject-Aware Prompt Templates (Chinese — ZH)
+## 2. Concise Video-Edit Prompt Templates (Chinese — Recommended for Seedance 2.5)
+
+> **Why short Edit-Mode prompts matter:** In Seedance 2.5, writing long generative descriptions of poses, cuts, or "beat-synced music" causes the model to leave strict Video-Edit mode and invent a brand-new 5–7s video with fabricated BGM. Keep the prompt laser-focused on **what is replaced** vs. **what stays 100% locked from `{VIDEO}`** (using positive wording).
 
 ### `pet`（萌宠：猫/狗/仓鼠/兔子/卡皮巴拉等）
-> 严格复刻{VIDEO}的纯白无缝影棚背景、柔和高角度俯拍打光、广角鱼眼镜头的推拉缩放、快节奏卡点剪辑、四周边缘弹出的多个小分身、datamosh像素故障转场以及原声节奏。将{VIDEO}中出现的每一只狸花猫（包括画面中央的主体以及所有从上下左右边缘弹出、探头、蹦跳的小分身）全部完美替换为{SUBJECT}{EXTRA_REFS}中的主体{SUBJECT_DESC}。只提取{SUBJECT}中的主体，完全忽略{SUBJECT}原本的背景环境。高度还原{SUBJECT}的品种、毛色花纹、面部五官、耳朵和体态细节，自然执行{VIDEO}中的直立晃动、跳跃冲向镜头、前爪大幅度伸向鱼眼镜头拍击特写、转身回眸和双爪挥舞等高能卡点动作，画面中严禁残留任何原视频狸花猫的条纹、爪子或尾巴。保持纯白干净棚拍质感、清晰锐利画质与原音频节拍完全同步。{EXTRA_NOTES}
+> 编辑{VIDEO}，仅将{VIDEO}中出现的每一只狸花猫（包括画面中央主体以及四周边缘弹出的所有迷你小分身）全部逐帧替换为{SUBJECT}{EXTRA_REFS}中的主体{SUBJECT_DESC}。只提取{SUBJECT}的品种、毛色花纹、五官与体态细节，去掉{SUBJECT}原背景；100%完整保留{VIDEO}的纯白影棚背景、光影、广角鱼眼镜头、全部动作节奏、分身出现位置与时机、像素故障转场以及{VIDEO}的原始背景音乐和原声，保持原BGM完全不变、音画逐帧同步。{EXTRA_NOTES}
 
 ### `human`（真人 / 肖像 / Cosplay）
-> 严格复刻{VIDEO}的纯白无缝影棚背景、柔和高角度俯拍打光、广角鱼眼夸张透视、快节奏卡点剪辑、四周边缘弹出的多个缩小分身、datamosh像素故障转场以及原声节拍。将{VIDEO}中的狸花猫主体以及画面上下左右边缘弹出的所有小分身，全部完美替换为{SUBJECT}{EXTRA_REFS}中的人物{SUBJECT_DESC}。只提取{SUBJECT}的人物主体，完全去除{SUBJECT}的原始背景。精准锁定{SUBJECT}的人脸五官、发型、表情与服装配色；将原视频的猫爪伸向镜头、直立蹦跳、转身拍镜头等动作自然映射为人类俏皮可爱的双脚蹦跳、双手/双臂大幅度伸向广角镜头互动拍击、俏皮歪头托腮、转身跳舞和贴脸大特写。绝对禁止给人物添加任何猫耳、猫爪、猫尾巴或动物毛发特征，四周弹出的分身也必须全部是同一人物的迷你分身。保持纯白棚拍、高清晰度、流畅自然动态与精确音画卡点。{EXTRA_NOTES}
+> 编辑{VIDEO}，仅将{VIDEO}中出现的每一只狸花猫（包括画面中央主体以及四周边缘弹出的所有迷你小分身）全部逐帧替换为{SUBJECT}{EXTRA_REFS}中的人物{SUBJECT_DESC}。只提取{SUBJECT}的真实人物五官、发型、服装与人类四肢比例，去掉{SUBJECT}原背景，以人类双手与双脚自然同步完成{VIDEO}每个镜头的蹦跳、伸手拍镜、托腮与转身动作；100%完整保留{VIDEO}的纯白影棚背景、光影、广角鱼眼镜头、分身出现位置与时机、像素故障转场以及{VIDEO}的原始背景音乐和原声，保持原BGM完全不变、音画逐帧同步。{EXTRA_NOTES}
 
 ### `anime`（二次元 / 卡通 / 3D 角色）
-> 严格复刻{VIDEO}的纯白无缝影棚背景、高角度广角鱼眼透视、快节奏鬼畜卡点剪辑、四周边缘弹出的多个缩小分身、datamosh像素故障转场与原声节拍。将{VIDEO}中的中央主体和上下左右边缘弹出的所有小分身，全部完美替换为{SUBJECT}{EXTRA_REFS}中的二次元/卡通角色{SUBJECT_DESC}。只保留{SUBJECT}的角色本体并彻底去除其原始背景，100%忠实还原角色画风、线条质感、发色瞳色、头身比与服饰细节。将原视频的直立晃动、缩小时分身涌出、广角伸手/伸爪贴脸拍镜头、转身舞动和终场弹跳定格自然适配到该角色的肢体动作上，严禁残留原视频狸花猫的任何身体部位或花纹。画面保持纯白洁净背景与强节奏卡点表现力。{EXTRA_NOTES}
+> 编辑{VIDEO}，仅将{VIDEO}中出现的每一只狸花猫（包括画面中央主体以及四周边缘弹出的所有迷你小分身）全部逐帧替换为{SUBJECT}{EXTRA_REFS}中的二次元/卡通角色{SUBJECT_DESC}。只保留{SUBJECT}角色原本的画风、线条、配色、头身比与服饰细节，去掉{SUBJECT}原背景；100%完整保留{VIDEO}的纯白影棚背景、广角鱼眼镜头、全部动作节奏、分身出现位置与时机、像素故障转场以及{VIDEO}的原始背景音乐和原声，保持原BGM完全不变、音画逐帧同步。{EXTRA_NOTES}
 
 ### `plush`（毛绒玩偶 / 潮玩盲盒 / 手办 / 吉祥物）
-> 严格复刻{VIDEO}的纯白无缝影棚背景、高角度广角鱼眼镜头、快节奏卡点剪辑、四周边缘弹出的多个迷你分身、datamosh像素故障转场与原声节奏。将{VIDEO}中中央的狸花猫以及四周所有边缘小分身，全部完美替换为{SUBJECT}{EXTRA_REFS}中的毛绒玩偶/潮玩手办主体{SUBJECT_DESC}。完全忽略{SUBJECT}的原始背景，忠实保留玩偶原本的材质纹理（毛绒/搪胶/针织光泽）、可爱头身比例、面部造型与配饰细节。赋予该玩偶鲜活富有弹性的Q弹挤压拉伸动态，完美同步{VIDEO}里的原地踩点弹跳、缩小召唤分身、短手/爪子大幅度伸向广角鱼眼镜头拍击、俏皮转身与贴脸大特写，严禁残留任何原视频狸花猫特征。保持干净纯白影棚质感与精准节拍同步。{EXTRA_NOTES}
+> 编辑{VIDEO}，仅将{VIDEO}中出现的每一只狸花猫（包括画面中央主体以及四周边缘弹出的所有迷你小分身）全部逐帧替换为{SUBJECT}{EXTRA_REFS}中的玩偶/手办{SUBJECT_DESC}。只保留{SUBJECT}原本的毛绒/搪胶材质纹理与可爱比例，去掉{SUBJECT}原背景，以Q弹动态逐帧同步{VIDEO}的动作；100%完整保留{VIDEO}的纯白影棚背景、光影、广角鱼眼镜头、分身出现位置与时机、像素故障转场以及{VIDEO}的原始背景音乐和原声，保持原BGM完全不变、音画逐帧同步。{EXTRA_NOTES}
 
 ### `object`（商品 / 美食 / 道具物体）
-> 严格复刻{VIDEO}的纯白无缝影棚背景、高角度广角鱼眼镜头、快节奏卡点剪辑、四周边缘弹出的多个迷你分身、datamosh像素故障转场与原声节拍。将{VIDEO}中中央的狸花猫以及画面四周弹出的所有小分身，全部完美替换为{SUBJECT}{EXTRA_REFS}中的主体{SUBJECT_DESC}。完全去除{SUBJECT}的原始背景，忠实还原主体的外形轮廓、材质反光、色彩纹理与标志性细节。让该主体以极富喜剧张力的Q弹拟人化弹跳、旋转、猛然放大贴近鱼眼镜头、边缘分身齐刷刷探头弹跳的方式严格跟随{VIDEO}的每一个节拍与转场，彻底清除原视频狸花猫的任何残影。保持纯白棚拍光影与精确音画同步。{EXTRA_NOTES}
+> 编辑{VIDEO}，仅将{VIDEO}中出现的每一只狸花猫（包括画面中央主体以及四周边缘弹出的所有迷你小分身）全部逐帧替换为{SUBJECT}{EXTRA_REFS}中的物体{SUBJECT_DESC}。只保留{SUBJECT}原本的外形轮廓、材质反光与色彩细节，去掉{SUBJECT}原背景，以Q弹动态逐帧同步{VIDEO}的跳动与推镜；100%完整保留{VIDEO}的纯白影棚背景、光影、广角鱼眼镜头、分身出现位置与时机、像素故障转场以及{VIDEO}的原始背景音乐和原声，保持原BGM完全不变、音画逐帧同步。{EXTRA_NOTES}
 
 ### `auto`（通用自适应）
-> 严格复刻{VIDEO}的纯白无缝影棚背景、柔和高角度俯拍光影、广角鱼眼夸张缩放透视、快节奏卡点剪辑、四周边缘弹出的多个迷你分身、datamosh像素故障转场以及原声节拍。将{VIDEO}中的中央主体和上下左右边缘弹出的所有小分身，全部100%完美替换为{SUBJECT}{EXTRA_REFS}中的主体{SUBJECT_DESC}。仅提取{SUBJECT}中的主体，完全丢弃{SUBJECT}原本的背景环境。高度保持{SUBJECT}的外观身份、五官/轮廓、材质纹理与服装/配色细节完全一致，并根据{SUBJECT}的真实形态自然适配{VIDEO}的踩点蹦跳、瞬间缩小召唤四周分身、大幅度伸爪/伸手冲向广角镜头特写、转身回眸与终场定格动作；严禁画面中残留原视频狸花猫的任何条纹、猫耳、猫爪或尾巴。保持纯白干净棚拍质感、清晰锐利画质与原音频节拍严丝合缝。{EXTRA_NOTES}
+> 编辑{VIDEO}，仅将{VIDEO}中出现的每一只狸花猫（包括画面中央主体以及四周边缘弹出的所有迷你小分身）全部逐帧替换为{SUBJECT}{EXTRA_REFS}中的主体{SUBJECT_DESC}。只提取{SUBJECT}的主体外观、材质与细节特征，去掉{SUBJECT}原背景；100%完整保留{VIDEO}的纯白影棚背景、光影、广角鱼眼镜头、全部动作节奏、分身出现位置与时机、像素故障转场以及{VIDEO}的原始背景音乐和原声，保持原BGM完全不变、音画逐帧同步。{EXTRA_NOTES}
 
 ---
 
-## 5. Subject-Aware Prompt Templates (English — EN)
+## 3. Concise Video-Edit Prompt Templates (English — EN)
 
 ### `pet`
-> Faithfully replicate the seamless pure-white studio cyclorama background, soft overhead studio lighting, wide-angle fisheye lens zoom-ins, hyper-rhythmic beat-synced cuts, miniature clones popping in from all four frame edges, brief datamosh pixel-smear glitch transitions, and exact timing of {VIDEO}. Completely replace EVERY tabby cat in {VIDEO}—both the main center subject and every single miniature clone peeking from the top, bottom, left, and right edges—with {SUBJECT}{EXTRA_REFS}{SUBJECT_DESC}. Extract only the subject from {SUBJECT} and discard its original background completely. Strictly preserve {SUBJECT}'s exact breed, fur markings, colors, ears, eyes, and proportions as it performs the identical upright rhythm bounce, shrink-and-clone burst, extreme fisheye front-paw reaches slapping toward the lens, playful side/rear turns, and final joyful close-up pop. Zero residual tabby cat stripes, paws, or tails anywhere. Keep the pure-white studio look crisp and locked to the original audio beats. {EXTRA_NOTES}
+> Edit {VIDEO} to replace EVERY tabby cat—both the main center cat and every miniature clone peeking from the top, bottom, left, and right edges—frame-for-frame with the pet in {SUBJECT}{EXTRA_REFS}{SUBJECT_DESC}. Extract only the pet's exact breed, markings, face, and proportions while removing {SUBJECT}'s original background. Keep {VIDEO}'s pure-white studio background, lighting, wide-angle fisheye camera zooms, exact motion timing, clone positions, datamosh pixel-glitch transitions, and the exact original background music and audio track 100% unchanged and perfectly synced. {EXTRA_NOTES}
 
 ### `human`
-> Faithfully replicate the seamless pure-white studio cyclorama background, soft overhead studio lighting, wide-angle fisheye perspective zooms, hyper-rhythmic beat-synced cuts, miniature clones popping in from all four frame edges, brief datamosh pixel-smear glitch transitions, and exact timing of {VIDEO}. Completely replace the tabby cat in {VIDEO}—both the center main subject and EVERY miniature edge/corner clone—with the person in {SUBJECT}{EXTRA_REFS}{SUBJECT_DESC}. Isolate only the person from {SUBJECT}, discarding their original background entirely. Strictly preserve their exact face, hair, expression, outfit, and proportions; naturally adapt all original cat movements into playful human choreography—rhythmic bouncing on both feet, wide-angle hands and arms lunging playfully toward the fisheye lens, cheeky hand-near-chin pose, spinning dance move, and joyous close-up pop-ins. NEVER add cat ears, cat paws, animal fur, or a tail to the person, and ensure all border clones are identical mini clones of the same person. Keep pure-white studio lighting clean and locked to the beat. {EXTRA_NOTES}
+> Edit {VIDEO} to replace EVERY tabby cat—both the main center cat and every miniature clone peeking from all four frame edges—frame-for-frame with the person in {SUBJECT}{EXTRA_REFS}{SUBJECT_DESC}. Extract only the person's real face, hair, outfit, and human proportions while removing {SUBJECT}'s original background, performing all matching bounces, lens-reaching hand interactions, and turns naturally with human hands and feet. Keep {VIDEO}'s pure-white studio background, lighting, wide-angle fisheye camera zooms, clone positions, datamosh pixel-glitch transitions, and the exact original background music and audio track 100% unchanged and perfectly synced. {EXTRA_NOTES}
 
 ### `anime`
-> Faithfully replicate the seamless pure-white studio cyclorama background, overhead wide-angle fisheye zooms, hyper-rhythmic meme-edit pacing, miniature clones popping out from all four frame edges, brief datamosh glitch transitions, and exact beat timing of {VIDEO}. Completely replace both the main center tabby cat and EVERY miniature edge clone in {VIDEO} with the anime/illustrated character from {SUBJECT}{EXTRA_REFS}{SUBJECT_DESC}. Extract only the character from {SUBJECT} and discard its original background, preserving 100% of the character's original art style, linework, colors, hair, eyes, proportions, and outfit. Naturally map the bouncing, shrink-and-clone reveal, extreme wide-angle hand/paw reaches toward the lens, playful turnarounds, and final close-up snap onto the character with zero residual tabby cat anatomy anywhere. Maintain clean pure-white studio framing locked to the beat. {EXTRA_NOTES}
+> Edit {VIDEO} to replace EVERY tabby cat—both the main center cat and every miniature edge clone—frame-for-frame with the anime/cartoon character in {SUBJECT}{EXTRA_REFS}{SUBJECT_DESC}. Preserve 100% of {SUBJECT}'s original art style, linework, colors, proportions, and outfit while removing {SUBJECT}'s original background. Keep {VIDEO}'s pure-white studio background, wide-angle fisheye zooms, exact motion timing, clone positions, datamosh pixel-glitch transitions, and the exact original background music and audio track 100% unchanged and perfectly synced. {EXTRA_NOTES}
 
 ### `plush`
-> Faithfully replicate the seamless pure-white studio cyclorama background, soft overhead studio lighting, wide-angle fisheye perspective, hyper-rhythmic beat-synced cuts, miniature clones popping out from all four edges, brief datamosh glitch transitions, and exact timing of {VIDEO}. Completely replace both the center tabby cat and EVERY miniature border clone in {VIDEO} with the plush toy / collectible figurine from {SUBJECT}{EXTRA_REFS}{SUBJECT_DESC}. Discard {SUBJECT}'s original background and preserve the toy's exact fabric/vinyl texture, proportions, cute face, colors, and accessories. Animate it with lively squash-and-stretch toy bounce, shrink-and-clone swarm, stubby arms/paws reaching huge into the fisheye camera lens, playful spin, and joyful final pop-in with zero residual tabby cat features anywhere. Keep pure-white studio lighting crisp and beat-locked. {EXTRA_NOTES}
+> Edit {VIDEO} to replace EVERY tabby cat—both the main center cat and every miniature edge clone—frame-for-frame with the plush toy/figurine in {SUBJECT}{EXTRA_REFS}{SUBJECT_DESC}. Preserve {SUBJECT}'s exact fabric/vinyl texture and cute proportions while removing {SUBJECT}'s original background. Keep {VIDEO}'s pure-white studio background, lighting, wide-angle fisheye zooms, exact motion timing, clone positions, datamosh pixel-glitch transitions, and the exact original background music and audio track 100% unchanged and perfectly synced. {EXTRA_NOTES}
 
 ### `object`
-> Faithfully replicate the seamless pure-white studio cyclorama background, soft overhead studio lighting, wide-angle fisheye perspective, hyper-rhythmic beat-synced cuts, miniature clones popping out from all four edges, brief datamosh glitch transitions, and exact timing of {VIDEO}. Completely replace both the main center tabby cat and EVERY miniature edge clone in {VIDEO} with the subject from {SUBJECT}{EXTRA_REFS}{SUBJECT_DESC}. Discard {SUBJECT}'s original background and preserve its exact silhouette, surface material, colors, and fine details. Animate the subject with lively comedic squash-and-stretch bounces, rapid zoom-ins to the fisheye lens, energetic spins, and synchronized mini clones popping from all borders on every beat, with zero residual tabby cat traces anywhere. {EXTRA_NOTES}
+> Edit {VIDEO} to replace EVERY tabby cat—both the main center cat and every miniature edge clone—frame-for-frame with the object in {SUBJECT}{EXTRA_REFS}{SUBJECT_DESC}. Preserve {SUBJECT}'s exact silhouette, material texture, and colors while removing {SUBJECT}'s original background. Keep {VIDEO}'s pure-white studio background, lighting, wide-angle fisheye zooms, exact motion timing, clone positions, datamosh pixel-glitch transitions, and the exact original background music and audio track 100% unchanged and perfectly synced. {EXTRA_NOTES}
 
 ### `auto`
-> Faithfully replicate the seamless pure-white studio cyclorama background, soft overhead studio lighting, wide-angle fisheye lens zoom-ins, hyper-rhythmic beat-synced cuts, miniature clones popping in from all four frame edges, brief datamosh pixel-smear glitch transitions, and exact beat timing of {VIDEO}. Completely replace EVERY instance of the tabby cat in {VIDEO}—both the main center subject and ALL miniature clones peeking from the top, bottom, left, and right edges—with the subject in {SUBJECT}{EXTRA_REFS}{SUBJECT_DESC}. Extract only the subject from {SUBJECT}, discarding its original background completely. Strictly preserve {SUBJECT}'s exact identity, colors, texture, and proportions while naturally adapting all bounces, lens-reaching interactions, playful turns, and final close-up snap to {SUBJECT}'s real anatomy. Zero residual tabby cat fur, ears, paws, or tail anywhere. Keep the pure-white studio aesthetic clean and locked to the original audio rhythm. {EXTRA_NOTES}
+> Edit {VIDEO} to replace EVERY tabby cat—both the main center cat and every miniature edge clone—frame-for-frame with the subject in {SUBJECT}{EXTRA_REFS}{SUBJECT_DESC}. Extract only {SUBJECT}'s exact visual identity and details while removing {SUBJECT}'s original background. Keep {VIDEO}'s pure-white studio background, lighting, wide-angle fisheye zooms, exact motion timing, clone positions, datamosh pixel-glitch transitions, and the exact original background music and audio track 100% unchanged and perfectly synced. {EXTRA_NOTES}
+
+---
+
+## 4. Visual QA Reference Storyboard (DO NOT Paste Into Prompt!)
+
+> **IMPORTANT:** Use this table **ONLY** to verify the generated video against `assets/reference_template.mp4`. **Do NOT copy these shot descriptions into the Seedance 2.5 prompt**, or Seedance may abandon strict Video-Edit mode and hallucinate new cuts and BGM.
+
+### Technical Baseline (`assets/reference_template.mp4`)
+- **Duration:** `12.24s` (generated video MUST be `11.5s – 12.6s`; a `5s` or `7s` output indicates duration or video-reference binding failed)
+- **Resolution / Aspect / FPS:** `1080 × 1920` (`9:16`), `60 fps` H.264
+- **Original Audio:** `"いぬふんじゃった"` Japanese upbeat rhythm track (`44.1kHz` stereo AAC)
+
+### Key QA Checkpoints (`0.00s – 12.24s`)
+
+| Checkpoint | Expected Visual in `reference_template.mp4` | Failure Red Flag |
+| :--- | :--- | :--- |
+| `0.00s – 2.65s` | Single centered subject on pure-white floor, upright bounce → rising hop | Subject stays static or clones appear too early (e.g. at `1.5s`) |
+| `2.65s – 3.65s` | Sudden tiny shrink in center + asymmetric miniature clones peeking in from frame edges | Symmetrical floating ring of clones instead of edge peeks |
+| `3.65s – 4.65s` | Explosive giant front-center fisheye pop-in surrounded by edge clones | Disembodied floating head or leftover tabby clones on edges |
+| `4.65s – 5.68s` | Upright stand → huge **top-right** paw/hand reach into lens → brief **datamosh pixel-smear glitch** (`5.57s`) | Missing top-right reach or missing datamosh glitch |
+| `5.68s – 7.48s` | Side profile → close-up → datamosh (`6.50s`) → tall stand → giant **top-center** lens slam (`7.00s–7.25s`) | Video already ended around `7s`! |
+| `7.48s – 10.32s` | Nose-to-lens fisheye zoom (`7.75s`) → cheeky paw/hand-near-chin (`8.55s`) → datamosh (`9.25s`) → **bottom-center** forward reach (`9.75s`) | Missing second half of choreography |
+| `10.32s – 12.24s` | Datamosh (`10.25s`) → **rear/back-view** turnaround (`10.4s`) → double-limb dance (`10.8s`) → tiny drop → final joyful close-up (`11.75s–12.24s`) | Identity breaks on back-turn or premature end |
+| **Audio (Full)** | Original Japanese `"いぬふんじゃった"` vocal rhythm track | Invented beatbox / hip-hop / unrelated BGM |
