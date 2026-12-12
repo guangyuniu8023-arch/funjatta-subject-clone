@@ -8,7 +8,7 @@ Detailed reference for replicating [`assets/reference_template.mp4`](../assets/r
 
 | Property | Value |
 | :--- | :--- |
-| Duration | `12.24s` (audio master `assets/reference_audio.m4a`: `12.23s`) |
+| Duration | `12.24s` (original synced audio embedded) |
 | Resolution & Aspect | `1080 × 1920` (`9:16` vertical) |
 | Frame Rate & Codec | `60 fps` progressive H.264 (`yuv420p`, `bt709`) |
 | Audio | `AAC-LC`, `44100 Hz`, stereo, `~198 kb/s` |
@@ -108,24 +108,3 @@ When splitting `assets/reference_template.mp4` at the exact I-frame cut `6.48333
 - **Part 2 (`6.483s – 12.240s`)**
   - ZH: `重点精准复刻后半段节奏：直立并向画面顶部正中镜头猛拍特写（0-1.0s）、鱼眼大头贴脸冲镜（1.0-2.0s）、俏皮单手/爪托腮互动（2.0-2.8s）、向底部正中镜头伸长肢体特写（2.8-3.8s）、背影转身舞动（3.8-4.8s）以及终场缩小后弹跳大特写定格（4.8-5.76s）。`
   - EN: `Focus on the tall upright stand and giant top-center lens-slap reach (0-1.0s), fisheye nose-to-lens zoom (1.0-2.0s), cheeky paw/hand-near-chin pose (2.0-2.8s), forward reach into bottom-center lens (2.8-3.8s), rear-view spin into double-limb dance (3.8-4.8s), and final shrink-to-big joyful close-up finale (4.8-5.76s).`
-
----
-
-## 7. Optional FFmpeg Post-Processing Reference (Audio Beat-Lock)
-
-If the video model outputs `12.00s` (integer duration rounding) or compresses/alters the soundtrack, use `ffmpeg` to align PTS cleanly to `12.24s` and mux the lossless original soundtrack:
-
-```bash
-# If generated video duration D differs slightly from 12.24s (e.g. D=12.00 -> factor=1.020000):
-ffmpeg -y -i generated.mp4 -i assets/reference_audio.m4a \
-  -filter:v "setpts=(12.24/12.00)*PTS" \
-  -map 0:v:0 -map 1:a:0 \
-  -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p \
-  -c:a copy -shortest -movflags +faststart \
-  final_funjatta.mp4
-
-# If generated video is already ~12.24s (within ±0.08s), lossless stream-copy remux:
-ffmpeg -y -i generated.mp4 -i assets/reference_audio.m4a \
-  -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest -movflags +faststart \
-  final_funjatta.mp4
-```
